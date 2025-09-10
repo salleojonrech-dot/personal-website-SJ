@@ -1,0 +1,201 @@
+body { 
+    background: url('backgroundweb.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #e0f7fa;
+}
+
+header, nav, main, footer, section {
+    background: rgba(20, 30, 40, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.3);
+    margin: 20px auto;
+    max-width: 900px;
+    padding: 20px;
+}
+
+header, nav, footer {
+    text-align: center;
+    padding: 16px 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+nav ul li {
+    display: inline;
+}
+
+h1, h2, h3 {
+    color: #00ffe7;
+    text-shadow: 0 2px 8px #000a;
+}
+
+nav ul li a {
+    color: #00ffe7;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* ===== Album Gallery Layout ===== */
+.album-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* ===== Album Card (Stacked Photo Effect) ===== */
+.album-card {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin: auto;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+
+/* Extra tilted layers */
+.album-card::before,
+.album-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.album-card::before {
+    transform: rotate(-6deg) translate(-10px, -10px);
+    opacity: 0.9;
+    background: inherit;
+}
+
+.album-card::after {
+    transform: rotate(6deg) translate(10px, -10px);
+    opacity: 0.9;
+    background: inherit;
+}
+
+/* Hover effect */
+.album-card:hover {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 10px 25px rgba(0, 255, 231, 0.5);
+}
+
+.album-card h3 {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 18px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 12px;
+    border-radius: 10px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* ====== Modal for Album View ====== */
+.album-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    overflow: auto;
+}
+
+.album-modal-content {
+    background: rgba(20,30,40,0.95);
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 16px;
+    max-width: 800px;
+    text-align: center;
+    color: #00ffe7;
+}
+
+.album-modal-content img {
+    width: 200px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+}
+.close:hover {
+    color: #00ffe7;
+}
+
+table {
+    border-collapse: collapse;
+    width: 95%;
+    margin: 20px auto;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: #333;
+    color: cyan;
+    font-weight: bold;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+tr:hover {
+    background: rgba(0, 255, 255, 0.2);
+}
+
+.center-image {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}

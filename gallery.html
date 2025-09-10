@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Personal Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Gallery</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="project.html">Project</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Album</h2>
+
+            <div class="album-gallery">
+                <!-- Added background images -->
+                <div class="album-card" data-album="lafamilia" style="background-image: url('lafamilya1.jpg');"     >
+                    <h3>La Familia</h3>
+                </div>
+                <div class="album-card" data-album="amigos" style="background-image: url('amigos1.jpg');">
+                    <h3>Amigos</h3>
+                </div>
+                <div class="album-card" data-album="Babykok" style="background-image: url('babykok1.jpg');">
+                    <h3>Babykok</h3>
+                </div>
+                <div class="album-card" data-album="Jushua" style="background-image: url('jushua1.jpg');">
+                    <h3>Jushua</h3>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div id="albumModal" class="album-modal">
+                <div class="album-modal-content">
+                    <span class="close">&times;</span>
+                    <div id="albumPhotos"></div>
+                </div>
+            </div>
+
+            <h3>Favorite Video</h3>
+            <video width="560" height="315" controls>
+                <source src="coconut.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            
+            <h3>Favorite Songs</h3>
+            <audio controls>
+                <source src="music2.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <audio controls>
+                <source src="music1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <audio controls>
+                <source src="music.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <h3>My City Map</h3>
+            <iframe 
+               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31659.440440648657!2d125.6554415!3d7.3054865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f9442af84eb33d%3A0x55dc4191646cddfa!2sDatu%20Abdul%20Dadia%2C%20Panabo%20City%2C%20Davao%20del%20Norte!5e0!3m2!1sen!2sph!4v1756260983624!5m2!1sen!2sph" 
+              width="600" 
+              height="450" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Patutuya</p>
+    </footer>
+
+    <script>
+        const albums = {
+            lafamilia: ["lafamilya1.jpg", "lafamilya2.jpg", "lafamilya3.jpg", "lafamilya4.jpg" , "lafamilya5.jpg"],
+            amigos: ["amigos1.jpg", "amigos2.jpg", "amigos3.jpg", "amigos4.jpg",
+            "amigos5.jpg","amigos6.jpg","amigos7.jpg","amigos8.jpg","amigos9.jpg",
+             "amigos10.jpg","amigos11.jpg","amigos12.jpg","amigos13.jpg","amigos14.jpg",
+             "amigos15.jpg","amigos16.jpg"],
+            
+            Babykok: ["babykok1.jpg", "babykok2.jpg", "babykok3.jpg", "babykok4.jpg","babykok5.jpg","babykok6.jpg","babykok7.jpg",
+            "babykok8.jpg","babykok9.jpg","babykok10.jpg","babykok11.jpg"],
+            
+            Jushua: ["jushua1.jpg", "jushua2.jpg", "jushua3.jpg", "jushua4.jpg","jushua5.jpg","jushua6.jpg","jushua7.jpg","jushua8.jpg","jushua9.jpg","jushua10.jpg","jushua11.jpg","jushua12.jpg","jushua13.jpg","jushua14.jpg","jushua15.jpg","jushua16.jpg","jushua17.jpg"]
+        };
+
+        document.querySelectorAll('.album-card').forEach(card => {
+            card.addEventListener('click', () => {
+                let albumName = card.getAttribute('data-album');
+                let photos = albums[albumName];
+                let photoContainer = document.getElementById('albumPhotos');
+                photoContainer.innerHTML = photos.map(p => `<img src="${p}" alt="">`).join('');
+                document.getElementById('albumModal').style.display = 'block';
+            });
+        });
+
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('albumModal').style.display = 'none';
+        });
+    </script>            
+</body>
+</html>
